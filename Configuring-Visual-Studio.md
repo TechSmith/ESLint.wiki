@@ -37,6 +37,19 @@ cd %SOLUTIONDIR%
 call node_modules\.bin\eslint --format %OUTPUTFORMAT% -c %ESLINTCONFIGPATH% %ESLINTSCRIPTFILTER%
 ```
 
+```
+{
+   "commands": {
+      "ESLintInstall": {
+         "fileName": "cmd.exe",
+         "workingDirectory": ".",
+         "arguments": "/c ..\\BuildScripts\\ESLintInstall.bat $(SolutionDir)"
+      }
+   },
+   "-vs-binding": { "ProjectOpened": [ "ESLintInstall" ] }
+}
+```
+
 ```xml
 <!-- SolutionDir == '*Undefined*' when package-pusher is making the project, wed dont want to run this rule in that case -->
   <Target Name="BeforeBuild" Condition=" '$(SolutionDir)' != '' And '$(SolutionDir)' != '*Undefined*' ">
