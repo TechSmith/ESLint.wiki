@@ -63,6 +63,31 @@ cd %SOLUTIONDIR%
 call node_modules\.bin\eslint --format %OUTPUTFORMAT% -c %ESLINTCONFIGPATH% %ESLINTSCRIPTFILTER%
 ```
 
+## Add .eslintrc file to your solution
+Add this file somewhere near the top-level of where your .js scripts are located in your project(s) (note in the script above it is located at '%PROJECTNAME%\Scripts\.eslintrc' and the related .js scripts are in '%PROJECTNAME%\Scripts\'; if your directory structure varies from this modify the script above accordingly).
+```
+{
+   "extends": "techsmith",
+   "env": {
+      "browser": true
+   },
+   "rules": {
+      // comment this in to turn the 'linebreak-style' TSC setting from error to off
+      //"linebreak-style": [ "off" ],
+      // comment this in to turn the 'vars-on-top' TSC setting from error to warn
+      //"vars-on-top": [ "warn" ]
+   },
+   "globals": {
+      //here you define globals that may be valid in your JS environment to prevent 'no-globals' from warning about the items in this list specifically
+      //"angular": true,
+      //"$": true,
+      //"_": true,
+      //"moment": true
+   }
+}
+```
+Above are some commented out examples you may wish to tune for your environment.
+
 ## Hook up 'ESLint Installation' script as a TaskRunner task to be run on 'Project Open'
 1) Inside Visual Studio, with project open, RClick on the 'ESLint Installation' .bat script in your solution
 2) Add to Task Runner (if this does not show up you need to restart VS after installing the VS extension above)
