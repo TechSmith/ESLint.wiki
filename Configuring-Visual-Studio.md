@@ -16,6 +16,20 @@ Pre-requisites:
 
 **This requires node.js/npm to be installed and available on PATH on the dev machine (and teamcity agent).**  We do not install this during our setup scripts because the version of node that is installed can be sensitive for different developers environments.
 
+What you get:
+- ESLint node package runners will be installed when you open the solution
+- ESLint checks based off of shared-repository TSC settings will be respected
+- Settings you wish to override for your environment will be available
+- On each build, ESLint checks will be run
+- Any errors will fail the build and show up in the 'Error Console' where they can be double-clicked to find/fix
+- The same checks will be done in teamcity build with teamcity-formatted output similar to failed tests in build log
+
+What you don't get:
+- You will not get IntelliSense highlighting in the editor frame while you are editing a file
+- You will not get an up-to-date output of issues in the 'Error' window while you are editing
+- You will not know about errors that exist in JS until you do a build essentially
+- **Based on my research this is where VS fall short at this time, I expect that VS2017 will allow some of this integration to be improved**
+
 ## Add ESLint Installation and ESLint Runner .bat scripts
 
 ### Add ESLint Installation to repository and solution
