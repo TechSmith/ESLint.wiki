@@ -6,7 +6,13 @@ This is one set of options to tie in the tasks necessary to run the ESLint insta
 
 There are 2 essential 'steps' that are outlined in the documents below:
 1) Install ESLint (in these examples to the project directory)
-2) Run ESLint during a build of a given project
+2) Run ESLint during a build of a given project (either via link/extensions in VS or chocolatey)
+ 1) https://marketplace.visualstudio.com/items?itemName=MadsKristensen.CommandTaskRunner 
+ 2) cinst -y --allow-empty-checksums commandtaskrunner
+
+Pre-requisites:
+1) Install node.js/npm on the machine if it is not available: https://nodejs.org/en/download/
+2) Install this VisualStudio extension
 
 Add this batch script that does ESLint installation somewhere in the repository.
 ```
