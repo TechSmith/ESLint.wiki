@@ -8,7 +8,7 @@ There are 2 essential 'steps' that are outlined in the documents below:
 1) Install ESLint (in these examples to the project directory)
 2) Run ESLint during a build of a given project
 
-Add this batch script that does ESLint installation.
+Add this batch script that does ESLint installation somewhere in the repository.
 ```
 set SOLUTIONDIR=%1
 
@@ -17,6 +17,24 @@ cd %SOLUTIONDIR%
 call npm set loglevel error
 call npm install eslint
 call npm install eslint-config-techsmith
+```
+
+Add this batch script that does ESLint run somewhere in the repository.  Note that this script is somewhat targeted at the Presentation directory structure design.  It assumes the location of the 'Scripts' directory relative to the project root and the .eslintrc file relative to the project root.  However, it should be apparent how to make those dynamic arguments to the script or how modify the script below to hardcode them for your solution.
+```
+set SOLUTIONDIR=%1
+set PROJECTNAME=%2
+set ESLINTCONFIGPATH=%PROJECTNAME%\Scripts\.eslintrc
+set ESLINTSCRIPTFILTER=%PROJECTNAME%\Scripts\**\*.js
+set OUTPUTMODE=%3
+if %OUTPUTMODE% == teamcity (
+   set OUTPUTFORMAT=node_modules/eslint-teamcity/index.js
+) else (
+   set OUTPUTFORMAT=visualstudio
+)
+
+cd %SOLUTIONDIR%
+
+call node_modules\.bin\eslint --format %OUTPUTFORMAT% -c %ESLINTCONFIGPATH% %ESLINTSCRIPTFILTER%
 ```
 
 ```xml
