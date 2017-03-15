@@ -65,7 +65,7 @@ call node_modules\.bin\eslint --format %OUTPUTFORMAT% -c %ESLINTCONFIGPATH% %ESL
 
 ## Hook up 'ESLint Installation' script as a TaskRunner task to be run on 'Project Open'
 1) Inside Visual Studio, with project open, RClick on the 'ESLint Installation' .bat script in your solution
-2) Add to Task Runner
+2) Add to Task Runner (if this does not show up you need to restart VS after installing the VS extension above)
 3) View --> Other Windows --> Task Runner Explorer
 4) Inside the 'Task Runner Explorer' you should be able to see your script in the hierarchy
 5) RClick on the script and select Bindings --> 'Project Open'
@@ -99,4 +99,23 @@ Add file named `commands.json` in at the
   </Target>
 ```
 
+## End of VS and repository changes
+- Commit all of these changes and check them in
+- You will have to restart VS yourself to have the 'Task Runner' task install the NPM modules (unless you ran it manually as a test)
+- **NOTE** 'Task Runner' takes 60 secs to complete asynchronously when you open project the first time, it is possible for a person to click 'Build Solution' too quickly and get NPM module missing or ESLint cmd not found if they open and 'Build' too quickly.  If so, try again.
+
+## Configure TeamCity to do builds that install and run ESLint
+1) Add a 'Command Line' build step named something like 'Install ESLint', the commands should be about as follows
+```
+cd ./src
+call npm set loglevel error
+call npm install eslint
+call npm install eslint-config-techsmith
+call npm install eslint-teamcity
+```
+2) Add a 'Command Line' build step proceeding that named something like 'Run ESLint', the command should be about as follows (modify the path to point the the 'ESLint Runner' .bat file in your .sln, also modify arguments if applicable).  If you had multiple projects for which you wished to process ESLint rules there would be multiple lines like the following.
+```
+BuildScripts\ESLintRunner.bat <relative-path-to-your-sln-here> <your-project-name-here> teamcity
+```
+3) Order these 2 build steps before the 'Build Solution' step (or any step that runs MSBuild).  MSBuild will also run ESLint and fail internally if rules fail, but hitting these 2 steps first will cause the output to be more readable and formatted for TeamCity and the build to not even try MSBuild effort if the rules will fail anyway.
 
