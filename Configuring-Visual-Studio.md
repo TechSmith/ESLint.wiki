@@ -127,7 +127,7 @@ Add file named `commands.json` in at the
 ## End of VS and repository changes
 - Commit all of these changes and check them in
 - You will have to restart VS yourself to have the 'Task Runner' task install the NPM modules (unless you ran it manually as a test)
-- **NOTE** 'Task Runner' takes 60 secs to complete asynchronously when you open project the first time, it is possible for a person to click 'Build Solution' too quickly and get NPM module missing or ESLint cmd not found if they open and 'Build' too quickly.  If so, try again.
+- **NOTE** 'Task Runner' takes 60 secs to complete asynchronously when you open project the first time, it is possible for a person to click 'Build Solution' too quickly and get NPM module missing or ESLint cmd not found if they open and 'Build' too quickly.  If you get this type of error check the 'Task Runner Explorer' console to see the status of the on-load installation steps.  If/when they complete with code '0' simply run build again.
 
 ## Configure TeamCity to do builds that install and run ESLint
 1) Add a 'Command Line' build step named something like 'Install ESLint', the commands should be about as follows
