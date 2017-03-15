@@ -64,7 +64,7 @@ call node_modules\.bin\eslint --format %OUTPUTFORMAT% -c %ESLINTCONFIGPATH% %ESL
 ```
 
 ## Add .eslintrc file to your solution
-Add this file somewhere near the top-level of where your .js scripts are located in your project(s) (note in the script above it is located at '%PROJECTNAME%\Scripts\.eslintrc' and the related .js scripts are in '%PROJECTNAME%\Scripts\'; if your directory structure varies from this modify the script above accordingly).
+Add this file somewhere near the top-level of where your .js scripts are located in your project(s).
 ```
 {
    "extends": "techsmith",
@@ -87,6 +87,8 @@ Add this file somewhere near the top-level of where your .js scripts are located
 }
 ```
 Above are some commented out examples you may wish to tune for your environment.
+
+**Note:** in the script above the .eslintrc is in the solution located at '%PROJECTNAME%\Scripts\.eslintrc' and the related .js scripts are in '%PROJECTNAME%\Scripts\'; if your directory structure and/or location of .eslintrc varies from this modify the script above accordingly.
 
 ## Hook up 'ESLint Installation' script as a TaskRunner task to be run on 'Project Open'
 1) Inside Visual Studio, with project open, RClick on the 'ESLint Installation' .bat script in your solution
